@@ -1,7 +1,9 @@
 ---
 title: "The Future of Work: College Majors and AI Exposure"
 author: "Natalie Smith"
-format: html
+format:
+  html:
+    embed-resources: true
 editor: visual
 ---
 
@@ -21,6 +23,7 @@ ai_majors <- read_csv(
   "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-10-20/ai_salary_majors.csv"
 )
 ```
+
 ## AI Exposure and Starting Salaries
 
 This visualization explores whether college majors with higher starting salaries also have greater exposure to artificial intelligence.
@@ -69,4 +72,5 @@ subtitle = "Across 285 college majors, starting salary and AI exposure\nhave alm
   scale_y_continuous(labels = dollar) +
   theme_minimal()
 ```
+
 The relationship between AI exposure and median starting salary across 285 college majors is extremely weak (r = -0.0284). This suggests that higher starting salaries are not strongly associated with either greater or lower AI exposure. College majors with similar salaries can have substantially different exposure levels. These findings highlight that salary alone is not a reliable indicator of potential exposure to artificial intelligence.
