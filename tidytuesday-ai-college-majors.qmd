@@ -1,0 +1,72 @@
+---
+title: "The Future of Work: College Majors and AI Exposure"
+author: "Natalie Smith"
+format: html
+editor: visual
+---
+
+Introduction
+
+Artificial intelligence is changing the skills needed in the workforce. This project explores the relationship between college majors, starting salaries, and exposure to AI.
+
+```{r}
+#| label: load-data
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(scales)
+
+ai_majors <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-10-20/ai_salary_majors.csv"
+)
+```
+## AI Exposure and Starting Salaries
+
+This visualization explores whether college majors with higher starting salaries also have greater exposure to artificial intelligence.
+
+```{r}
+#| label: ai-salary-scatterplot
+#| fig-width: 10
+#| fig-height: 6
+#| warning: false
+#| message: false
+
+ggplot(
+  ai_majors,
+  aes(
+    x = ai_exposure_percentile,
+    y = median_starting_salary,
+    color = if_else(
+      broad_field_short %in% c(
+        "Education",
+        "Computer Science",
+        "Engineering"
+      ),
+      broad_field_short,
+      "Other Majors"
+    )
+  )
+) +
+  geom_point(alpha = 0.7, size = 2) +
+  scale_color_manual(
+    values = c(
+      "Education" = "#0072B2",
+      "Computer Science" = "#E69F00",
+      "Engineering" = "#009E73",
+      "Other Majors" = "gray75"
+    ),
+    name = "Academic Field"
+  ) +
+  geom_smooth(method = "lm", se = FALSE, color = "darkred") +
+  labs(
+    title = "Higher Salaries Don't Mean Lower AI Exposure",
+subtitle = "Across 285 college majors, starting salary and AI exposure\nhave almost no linear relationship (r = -0.028)",
+    x = "AI Exposure Percentile",
+    y = "Median Starting Salary",
+    caption = "Source: TidyTuesday, October 20, 2026"
+  ) +
+  scale_y_continuous(labels = dollar) +
+  theme_minimal()
+```
+The relationship between AI exposure and median starting salary across 285 college majors is extremely weak (r = -0.0284). This suggests that higher starting salaries are not strongly associated with either greater or lower AI exposure. College majors with similar salaries can have substantially different exposure levels. These findings highlight that salary alone is not a reliable indicator of potential exposure to artificial intelligence.
